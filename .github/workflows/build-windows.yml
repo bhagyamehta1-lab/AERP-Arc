@@ -14,13 +14,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout AERP source
-        id: source
         uses: actions/checkout@v4
         with:
           repository: bhagyamehta1-lab/AERP
           ref: packaging/android-windows-app
           token: ${{ secrets.SECURITYKEY }}
       - name: Record checked-out AERP source commit
+        id: source
         shell: bash
         run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Node.js
