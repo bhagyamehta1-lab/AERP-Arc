@@ -1,0 +1,64 @@
+name: Build Android APK and publish to AERP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AERP source
+        uses: actions/checkout@v4
+        with:
+          repository: bhagyamehta1-lab/AERP
+          ref: packaging/android-windows-app
+          token: ${{ secrets.AERP_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Install dependencies
+        run: npm install
+      - name: Typecheck
+        run: npm run lint
+      - name: Run ERP engine tests
+        run: npm test
+      - name: Build web app
+        run: npm run build
+      - name: Create Android project
+        run: npx cap add android
+      - name: Sync Android project
+        run: npx cap sync android
+      - name: Harden Android network and backup permissions
+        run: node scripts/harden-android.mjs
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Publish APK to AERP Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.AERP_TOKEN }}
+          repository: bhagyamehta1-lab/AERP
+          tag_name: android-arc-${{ github.run_id }}-${{ github.run_attempt }}
+          name: AERP Android Build (ARC) ${{ github.run_number }}
+          body: |
+            Built by AERP-Arc GitHub Actions.
+            Source branch: packaging/android-windows-app
+            Source commit: ${{ github.sha }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
+          make_latest: false
