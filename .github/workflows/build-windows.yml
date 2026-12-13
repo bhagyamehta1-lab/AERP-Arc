@@ -1,0 +1,44 @@
+name: Build Windows app and publish to AERP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout AERP source
+        uses: actions/checkout@v4
+        with:
+          repository: bhagyamehta1-lab/AERP
+          ref: packaging/android-windows-app
+          token: ${{ secrets.AERP_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Typecheck
+        run: npm run lint
+      - name: Run ERP engine tests
+        run: npm test
+      - name: Build installer and portable app
+        run: npm run build:desktop
+      - name: Publish Windows packages to AERP Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.AERP_TOKEN }}
+          repository: bhagyamehta1-lab/AERP
+          tag_name: windows-arc-${{ github.run_id }}-${{ github.run_attempt }}
+          name: AERP Windows Build (ARC) ${{ github.run_number }}
+          body: |
+            Built by AERP-Arc GitHub Actions.
+            Source branch: packaging/android-windows-app
+            Source commit: ${{ github.sha }}
+          files: release/*.exe
+          fail_on_unmatched_files: true
+          make_latest: false
