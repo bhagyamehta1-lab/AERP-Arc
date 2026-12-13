@@ -71,3 +71,5 @@ jobs:
           make_latest: false
 
 # Trigger build for latest AERP source commit.
+
+# Rebuild after typecheck correction and final voucher-link updates.
