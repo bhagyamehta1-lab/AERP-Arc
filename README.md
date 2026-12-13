@@ -9,7 +9,7 @@ to the Releases page of `bhagyamehta1-lab/AERP`.
 1. Create a fine-grained GitHub personal access token scoped to
    `bhagyamehta1-lab/AERP` with **Contents: Read and write**.
 2. In this repository, open **Settings → Secrets and variables → Actions**.
-3. Create a repository secret named `AERP_TOKEN` and paste the token value.
+3. Create a repository secret named `AERP_TOKEN` and paste the token value. Both ARC workflows use this exact secret name.
 4. In Actions, enable workflows if GitHub prompts you.
 
 Never commit the token into a file or workflow.
