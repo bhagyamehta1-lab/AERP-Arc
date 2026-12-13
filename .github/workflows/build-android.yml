@@ -69,3 +69,5 @@ jobs:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
           make_latest: false
+
+# Trigger build for latest AERP source commit.
