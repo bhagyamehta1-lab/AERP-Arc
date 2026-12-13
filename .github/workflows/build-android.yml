@@ -2,6 +2,9 @@ name: Build Android APK and publish to AERP
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
