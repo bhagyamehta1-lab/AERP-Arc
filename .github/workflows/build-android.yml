@@ -15,7 +15,7 @@ jobs:
         with:
           repository: bhagyamehta1-lab/AERP
           ref: packaging/android-windows-app
-          token: ${{ secrets.AERP_TOKEN }}
+          token: ${{ secrets.secretkey }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -51,7 +51,7 @@ jobs:
       - name: Publish APK to AERP Releases
         uses: softprops/action-gh-release@v2
         with:
-          token: ${{ secrets.AERP_TOKEN }}
+          token: ${{ secrets.secretkey }}
           repository: bhagyamehta1-lab/AERP
           tag_name: android-arc-${{ github.run_id }}-${{ github.run_attempt }}
           name: AERP Android Build (ARC) ${{ github.run_number }}
