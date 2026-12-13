@@ -73,3 +73,5 @@ jobs:
 # Trigger build for latest AERP source commit.
 
 # Rebuild after typecheck correction and final voucher-link updates.
+
+# Build the final voucher allocation and PDF viewer fallback updates.
