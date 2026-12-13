@@ -14,11 +14,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout AERP source
+        id: source
         uses: actions/checkout@v4
         with:
           repository: bhagyamehta1-lab/AERP
           ref: packaging/android-windows-app
           token: ${{ secrets.SECURITYKEY }}
+      - name: Record checked-out AERP source commit
+        shell: bash
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -41,7 +45,7 @@ jobs:
           body: |
             Built by AERP-Arc GitHub Actions.
             Source branch: packaging/android-windows-app
-            Source commit: ${{ github.sha }}
+            Source commit: ${{ steps.source.outputs.commit }}
           files: release/*.exe
           fail_on_unmatched_files: true
           make_latest: false
