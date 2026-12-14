@@ -49,3 +49,5 @@ jobs:
           files: release/*.exe
           fail_on_unmatched_files: true
           make_latest: false
+
+# Rebuild AERP source after report export and payment-modal reliability fixes.
