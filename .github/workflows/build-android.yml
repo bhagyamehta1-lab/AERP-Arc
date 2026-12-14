@@ -91,3 +91,5 @@ jobs:
 # Trigger financial statement Excel styling release
 
 # Trigger build for mixed wood core horizontal scrolling fix
+
+# Rebuild after guided daily-entry navigation cleanup.
