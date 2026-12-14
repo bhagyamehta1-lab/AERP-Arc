@@ -87,3 +87,5 @@ jobs:
 # Rebuild Android APK after routing every custom report export through the device saver.
 
 # Rebuild with final financial export error handling from current AERP source.
+
+# Trigger financial statement Excel styling release
