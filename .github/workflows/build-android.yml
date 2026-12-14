@@ -83,3 +83,5 @@ jobs:
 # Rebuild latest native share, receipt allocation, and Android report print fixes.
 
 # Rebuild AERP source after report export and payment-modal reliability fixes.
+
+# Rebuild Android APK after routing every custom report export through the device saver.
