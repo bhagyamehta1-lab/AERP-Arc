@@ -85,3 +85,5 @@ jobs:
 # Rebuild AERP source after report export and payment-modal reliability fixes.
 
 # Rebuild Android APK after routing every custom report export through the device saver.
+
+# Rebuild with final financial export error handling from current AERP source.
