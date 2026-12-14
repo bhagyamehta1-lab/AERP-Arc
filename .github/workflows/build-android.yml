@@ -81,3 +81,5 @@ jobs:
 # Rebuild after native report-print and row-tap reliability fixes.
 
 # Rebuild latest native share, receipt allocation, and Android report print fixes.
+
+# Rebuild AERP source after report export and payment-modal reliability fixes.
