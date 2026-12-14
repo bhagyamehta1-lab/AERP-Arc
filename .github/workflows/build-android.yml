@@ -79,3 +79,5 @@ jobs:
 # Rebuild local export and Android table-row navigation fixes.
 
 # Rebuild after native report-print and row-tap reliability fixes.
+
+# Rebuild latest native share, receipt allocation, and Android report print fixes.
