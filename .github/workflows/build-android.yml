@@ -89,3 +89,5 @@ jobs:
 # Rebuild with final financial export error handling from current AERP source.
 
 # Trigger financial statement Excel styling release
+
+# Trigger build for mixed wood core horizontal scrolling fix
