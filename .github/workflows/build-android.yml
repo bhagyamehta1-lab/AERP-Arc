@@ -75,3 +75,5 @@ jobs:
 # Rebuild after typecheck correction and final voucher-link updates.
 
 # Build the final voucher allocation and PDF viewer fallback updates.
+
+# Rebuild local export and Android table-row navigation fixes.
